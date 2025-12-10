@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Unbounded:wght@200..900&display=swap');
+
+:root {
+    --manrope-font: 'Manrope', sans-serif;
+    --unbounded-font: 'Unbounded', sans-serif;
+
+    --saffron: #f2c447;
+    --orange: #f76218;
+    --folly: #ff1d68;
+    --magenta: #b10065;
+    --purple: #740580;
+    --black: #0C0D0C;
+    --white: #F2F3F2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: var(--manrope-font);
+    color: var(--white);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    background-color: var(--black);
+}
+
+header {
+    display: flex;
+    gap: 3rem;
+    height: 90%;
+}
+
+h1 {
+    font-size: 4rem;
+    font-family: var(--unbounded-font);
+    font-weight: 900;
+}
+
+.card--container {
+    position: relative;
+    z-index: 1;
+
+    width: 60vw;
+    height: calc(60vh * 1.20);
+    background-color: var(--orange);
+    border-radius: calc(1rem + 3rem);
+    padding: 3rem;
+}
+
+.card--content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.card--img {
+    max-width: 40%;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 1rem;
+    object-fit: cover;
+}
+
+.card--socials {
+    font-weight: 900;
+}
+
+.card--socials a:first-child {
+    float: left;
+}
+
+.card--socials a:last-child {
+    float: right;
+}
+
+
+/* Assets de la tarjeta
+    -> card--label = Etiqueta de arriba a la derecha
+    -> card--description--wrapper = fondo de la tarjeta, la "descripcion" de lo que soy
+*/
+.card--label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    transform: translate(40%, -20%);
+
+    width: fit-content;
+    padding: 1rem;
+    aspect-ratio: 1;
+    clip-path: polygon(100% 50%, 97.91% 53.01%, 99.61% 56.27%, 97.15% 58.99%, 98.43% 62.43%, 95.65% 64.83%, 96.49% 68.41%, 93.43% 70.44%, 93.82% 74.09%, 90.53% 75.72%, 90.45% 79.39%, 86.98% 80.6%, 86.45% 84.23%, 82.86% 84.99%, 81.87% 88.53%, 78.21% 88.83%, 76.79% 92.22%, 73.12% 92.06%, 71.29% 95.24%, 67.67% 94.63%, 65.45% 97.55%, 61.94% 96.49%, 59.37% 99.11%, 56.02% 97.62%, 53.14% 99.9%, 50% 98%, 46.86% 99.9%, 43.98% 97.62%, 40.63% 99.11%, 38.06% 96.49%, 34.55% 97.55%, 32.33% 94.63%, 28.71% 95.24%, 26.88% 92.06%, 23.21% 92.22%, 21.79% 88.83%, 18.13% 88.53%, 17.14% 84.99%, 13.55% 84.23%, 13.02% 80.6%, 9.55% 79.39%, 9.47% 75.72%, 6.18% 74.09%, 6.57% 70.44%, 3.51% 68.41%, 4.35% 64.83%, 1.57% 62.43%, 2.85% 58.99%, 0.39% 56.27%, 2.09% 53.01%, 0% 50%, 2.09% 46.99%, 0.39% 43.73%, 2.85% 41.01%, 1.57% 37.57%, 4.35% 35.17%, 3.51% 31.59%, 6.57% 29.56%, 6.18% 25.91%, 9.47% 24.28%, 9.55% 20.61%, 13.02% 19.4%, 13.55% 15.77%, 17.14% 15.01%, 18.13% 11.47%, 21.79% 11.17%, 23.21% 7.78%, 26.88% 7.94%, 28.71% 4.76%, 32.33% 5.37%, 34.55% 2.45%, 38.06% 3.51%, 40.63% 0.89%, 43.98% 2.38%, 46.86% 0.1%, 50% 2%, 53.14% 0.1%, 56.02% 2.38%, 59.37% 0.89%, 61.94% 3.51%, 65.45% 2.45%, 67.67% 5.37%, 71.29% 4.76%, 73.12% 7.94%, 76.79% 7.78%, 78.21% 11.17%, 81.87% 11.47%, 82.86% 15.01%, 86.45% 15.77%, 86.98% 19.4%, 90.45% 20.61%, 90.53% 24.28%, 93.82% 25.91%, 93.43% 29.56%, 96.49% 31.59%, 95.65% 35.17%, 98.43% 37.57%, 97.15% 41.01%, 99.61% 43.73%, 97.91% 46.99%);
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url(https://as1.ftcdn.net/v2/jpg/04/98/71/02/1000_F_498710278_yf3IeOxsRtAkZe4rEFxJv63Y3Mr3Md0X.jpg);
+    background-size: cover;
+
+    color: var(--black);
+    font-family: var(--unbounded-font);
+    font-weight: 900;
+    font-size: 1.5rem;
+
+}
+
+.card--description--wrapper {
+    position: absolute;
+    top: -10%;
+    left: 0;
+    height: 120%;
+    width: 120%;
+    border-radius: calc(1rem + 3rem);
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 1;
+}
+
+.card--description {
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--black);
+    line-height: 1;
+    word-break: break-all;
+}
